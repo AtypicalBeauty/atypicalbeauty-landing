@@ -118,11 +118,8 @@ iframe.f{width:100%;height:1700px;border:0;background:#fff}
 .steps{max-width:520px;margin:0 auto}.steps>div{display:flex;gap:16px;align-items:flex-start;margin:22px 0 14px}
 .steps b{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:#0a0a0a;display:flex;align-items:center;justify-content:center;font-family:'Bodoni Moda',serif;font-size:18px}
 .steps p{margin:4px 0 0;text-align:left;color:#fff}
-.steps img{width:100%;height:auto;display:block;margin:0 0 8px}
-#comp{max-width:520px;margin:0 auto}
-#comp .file{display:block;background:#fff;color:#0a0a0a;padding:16px;text-align:center;cursor:pointer;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:6px}
-#comp input[type=file]{width:100%;color:#d6d6d6;font-size:14px;margin:10px 0 18px}
-#comp button{border:0;cursor:pointer;width:100%;font-family:inherit}
+.steps img{width:100%;max-width:420px;height:auto;display:block;margin:0 auto 8px}
+#wacomp{display:block;max-width:520px;margin:0 auto;text-align:center}
 .okbox .mini{font-size:13px;margin-top:26px;color:#bdbdbd}.okbox .mini a{color:#fff}
 /* info */
 .sec{padding:96px 22px} .sec .wrap{max-width:1040px;margin:0 auto}
@@ -167,6 +164,11 @@ footer a{color:#e0e0e0}
 .sticky{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);text-align:center;z-index:30;transform:translateY(100%);transition:transform .3s}
 .sticky.on{transform:none} .sticky .btn{width:100%;max-width:420px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important} html{scroll-behavior:auto}}
+
+.lst .go-ag{display:inline-block;margin-top:10px;padding:0;background:none;;font-size:13px;font-weight:500;letter-spacing:.04em;color:#0a0a0a;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.lst .go-ag:hover{text-decoration-thickness:2px}
+
+.okbox .pagofb{font-size:14px;margin:0 auto 24px}.okbox .pagofb a{color:#fff}
 </style>
 </head>
 <body>
@@ -208,7 +210,7 @@ footer a{color:#e0e0e0}
 <section class="ag" id="agenda">
   <div class="wrap">
     <h2>Aparta tu cita</h2>
-    <p class="lead">Todo se hace aquí, sin mensajes de ida y vuelta: llena tus datos, elige fecha y hora, paga tu anticipo y sube tu comprobante.</p>
+    <p class="lead">Todo se hace aquí, sin mensajes de ida y vuelta: llena tus datos, elige fecha y hora, paga tu anticipo y envía tu comprobante por WhatsApp.</p>
     <form id="cita" name="cita" method="POST" data-netlify="true" netlify-honeypot="bot" novalidate>
       <input type="hidden" name="form-name" value="cita">
       <p hidden><label>No llenar <input name="bot"></label></p>
@@ -230,26 +232,18 @@ footer a{color:#e0e0e0}
       <label class="chk"><input type="checkbox" id="acepto" name="acepto" required> Acepto las políticas: el anticipo no es reembolsable ni transferible, y puedo cambiar mi cita con 1 semana de anticipación.</label>
       <p class="err" id="err" role="alert" hidden></p>
       <button class="btn" type="submit">Solicitar mi cita</button>
-      <p class="note">Al enviar verás cuánto es tu anticipo y los datos para pagarlo. Tu cita queda confirmada cuando subes tu comprobante.</p>
+      <p class="note">Al enviar verás cuánto es tu anticipo y los datos para pagarlo. Tu cita queda confirmada cuando envías tu comprobante por WhatsApp.</p>
     </form>
     <div id="ok" class="okbox" hidden>
       <h3>Cita solicitada</h3>
       <p id="okres" class="okres"></p>
       <div class="steps">
-        <div><b>1</b><p>Paga tu anticipo de <strong id="okamt"></strong> por transferencia con estos datos.</p></div>
-        <img id="pagoimg" src="pago.jpg" alt="Datos para transferencia del anticipo" onerror="this.remove()">
-        <div><b>2</b><p>Sube aquí tu comprobante. Con eso queda confirmada tu cita.</p></div>
+        <div><b>1</b><p>Paga tu anticipo de <strong id="okamt"></strong> por transferencia. En el concepto escribe: <strong id="okconc"></strong>.</p></div>
+        <img id="pagoimg" src="pago.jpg" alt="Datos para transferencia del anticipo" onerror="document.getElementById('pagofb').hidden=false;this.remove()">
+        <p id="pagofb" class="pagofb" hidden>Los datos de la cuenta no cargaron. Pídelos por <a href="https://wa.me/522214304258">WhatsApp</a> y manda tu comprobante por ahí.</p>
+        <div><b>2</b><p>Envía tu comprobante por WhatsApp. Con eso queda confirmada tu cita.</p></div>
       </div>
-      <form id="comp" name="comprobante" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot2" novalidate>
-        <input type="hidden" name="form-name" value="comprobante">
-        <p hidden><label>No llenar <input name="bot2"></label></p>
-        <input type="hidden" name="nombre" id="cnom"><input type="hidden" name="whatsapp" id="ctel"><input type="hidden" name="cita" id="ccita">
-        <label class="file" for="cfile">Elegir foto o captura del comprobante</label>
-        <input id="cfile" name="comprobante" type="file" accept="image/*,application/pdf" required>
-        <p class="err" id="cerr" role="alert" hidden></p>
-        <button class="btn inv" type="submit">Enviar comprobante</button>
-      </form>
-      <p id="cdone" class="okres" hidden>Comprobante recibido. Tu cita queda confirmada en cuanto se revisa el pago.</p>
+      <a id="wacomp" class="btn inv" href="https://wa.me/522214304258" target="_blank" rel="noopener">Enviar comprobante por WhatsApp</a>
       <p class="mini">¿Dudas? Escribe por <a href="https://wa.me/522214304258">WhatsApp</a>. Los cuidados de tu servicio están más abajo para que los descargues.</p>
     </div>
   </div>
@@ -341,8 +335,8 @@ f.addEventListener('submit',function(e){
   var a=AN[g('serv')];
   document.getElementById('okres').textContent=g('serv')+' · '+fmt(g('fecha'))+' a las '+g('hora')+'';
   document.getElementById('okamt').textContent=a?('$'+a):'el monto que corresponde (te lo confirma Sandy)';
-  document.getElementById('cnom').value=g('nombre');document.getElementById('ctel').value=g('tel');
-  document.getElementById('ccita').value=g('serv')+' · '+fmt(g('fecha'))+' '+g('hora');
+  document.getElementById('okconc').textContent=g('serv');
+  document.getElementById('wacomp').href='https://wa.me/522214304258?text='+encodeURIComponent('Hola, soy '+g('nombre')+'. Te mando el comprobante de mi anticipo para mi cita de '+g('serv')+' el '+fmt(g('fecha'))+' a las '+g('hora')+'.');
   f.hidden=true;ok.hidden=false;ok.scrollIntoView({block:'start'});
  }
  if(DEMO){done();return}
@@ -351,17 +345,18 @@ f.addEventListener('submit',function(e){
   .catch(function(){btn.disabled=false;btn.textContent='Solicitar mi cita';err.innerHTML='No se pudo enviar. Intenta de nuevo o escribe por <a href="https://wa.me/522214304258" style="color:#fff">WhatsApp</a>.';err.hidden=false});
 });
 })();
-var cf=document.getElementById('comp');
-cf.addEventListener('submit',function(e){
- e.preventDefault();var ce=document.getElementById('cerr');ce.hidden=true;
- if(!document.getElementById('cfile').files.length){ce.textContent='Elige la foto de tu comprobante.';ce.hidden=false;return}
- var b=cf.querySelector('button');b.disabled=true;b.textContent='Enviando...';
- function fin(){cf.hidden=true;document.getElementById('cdone').hidden=false}
- if(/claude|^$/.test(location.hostname)||location.protocol==='file:'){fin();return}
- function send(fd){fetch('/',{method:'POST',body:fd}).then(function(r){if(!r.ok)throw 0;fin()}).catch(function(){b.disabled=false;b.textContent='Enviar comprobante';ce.textContent='No se pudo enviar. Intenta de nuevo.';ce.hidden=false})}
- var fl=document.getElementById('cfile').files[0],fd=new FormData(cf);
- if(/^image\//.test(fl.type)&&fl.size>300000){var im=new Image();im.onload=function(){var k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(function(bl){if(bl)fd.set('comprobante',bl,'comprobante.jpg');send(fd)},'image/jpeg',.72)};im.onerror=function(){send(fd)};im.src=URL.createObjectURL(fl)}else send(fd);
-});
+
+(function(){
+  var sel=document.getElementById('serv');if(!sel)return;
+  var opts={};for(var i=0;i<sel.options.length;i++)opts[sel.options[i].text]=sel.options[i].value||sel.options[i].text;
+  document.querySelectorAll('.lst li').forEach(function(li){
+    var n=li.querySelector('.n');if(!n)return;
+    var name=n.textContent.trim();
+    var a=document.createElement('a');a.className='go-ag';a.href='#agenda';a.textContent='Agendar este servicio';
+    a.addEventListener('click',function(){if(opts[name]){sel.value=opts[name];sel.dispatchEvent(new Event('change',{bubbles:true}))}});
+    li.appendChild(a);
+  });
+})();
 </script>
 </body>
 </html>
